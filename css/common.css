@@ -1,0 +1,21 @@
+@charset "UTF-8";
+
+/* Google Fonts 웹폰트 연결 */
+@import url("https://fonts.googleapis.com/css2?family=Amarna:wght@100..700&family=Noto+Sans+KR:wght@100..900&display=swap");
+
+/* 공통 색상 */
+:root {
+  --color-primary: #152243;
+  --color-background: #f1f5f6;
+  --color-white: #fff;
+  --color-story-end: #636d82;
+}
+
+/* 공통 본문 */
+body {
+  /* 영문은 Amarna, 한글은 Noto Sans KR로 표시합니다. */
+  font-family: "Amarna", "Noto Sans KR", sans-serif;
+  font-size: 20px;
+  line-height: 1.5;
+  color: var(--color-primary);
+}

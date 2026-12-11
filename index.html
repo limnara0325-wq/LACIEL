@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <!-- 페이지 기본 설정 -->
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="자연의 고요한 순간을 향으로 담은 라시엘. LACIEL의 브랜드 스토리와 세 가지 향의 컬렉션을 만나보세요.">
+    <meta name="theme-color" content="#152243">
+    <title>LACIEL | Nature, Captured in Scent.</title>
+    <link rel="icon" href="image/LACIEL_logo.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/main.css">
+    <script src="js/common.js" defer></script>
+    <script src="js/main.js" defer></script>
+  </head>
+  <body>
+    <!-- 본문 바로가기 -->
+    <a class="skip-link" href="#main">본문 바로가기</a>
+
+    <!-- 헤더 -->
+    <header class="site-header" id="top">
+      <a class="site-header__logo" href="#top" aria-label="LACIEL 메인으로">
+        <svg class="site-header__symbol" viewBox="75 0 258 138" aria-hidden="true" focusable="false">
+          <image href="image/LACIEL_logo.svg" width="408" height="230" />
+        </svg>
+        <svg class="site-header__wordmark" viewBox="0 158 408 72" aria-hidden="true" focusable="false">
+          <image href="image/LACIEL_logo.svg" width="408" height="230" />
+        </svg>
+      </a>
+
+      <nav class="site-header__nav" aria-label="주 메뉴">
+        <a href="#collection">SHOP</a>
+        <a href="#brand-story">BRAND</a>
+        <a href="#story-transition">COMMUNITY</a>
+      </nav>
+
+      <div class="site-header__tools">
+        <button class="icon-button" type="button" data-dialog="search-dialog" aria-label="컬렉션 검색">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5" /><path d="m16 16 5 5" /></svg>
+        </button>
+        <button class="icon-button" type="button" data-dialog="cart-dialog" aria-label="장바구니">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h3l3 12h11l3-9H6M9 18h10" /><circle cx="10" cy="21" r="1" /><circle cx="18" cy="21" r="1" /></svg>
+        </button>
+        <button class="icon-button menu-toggle" type="button" aria-label="전체 메뉴 열기" aria-expanded="false" aria-controls="site-menu">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" /></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- 전체 메뉴 -->
+    <dialog class="site-menu" id="site-menu" aria-labelledby="menu-title">
+      <div class="site-menu__top">
+        <p id="menu-title">LACIEL</p>
+        <button class="icon-button dialog-close" type="button" aria-label="전체 메뉴 닫기">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19" /></svg>
+        </button>
+      </div>
+      <nav class="site-menu__links" aria-label="전체 메뉴">
+        <a href="#collection">SHOP<span>컬렉션</span></a>
+        <a href="#brand-story">BRAND<span>브랜드 스토리</span></a>
+        <a href="#story-transition">COMMUNITY<span>고요함의 순간</span></a>
+      </nav>
+      <p class="site-menu__signature">Nature, Captured in Scent.</p>
+    </dialog>
+
+    <!-- 컬렉션 검색 -->
+    <dialog class="utility-dialog" id="search-dialog" aria-labelledby="search-title">
+      <div class="utility-dialog__top">
+        <h2 id="search-title">FIND YOUR STILLNESS</h2>
+        <button class="icon-button dialog-close" type="button" aria-label="검색 닫기">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19" /></svg>
+        </button>
+      </div>
+      <label class="search-label" for="collection-search">어떤 향을 찾고 계신가요?</label>
+      <input class="search-input" id="collection-search" type="search" placeholder="컬렉션 이름 검색" autocomplete="off">
+      <ul class="search-results" aria-label="컬렉션 검색 결과">
+        <li data-search="silent lake 사일런트 레이크"><a href="#collection">SILENT LAKE</a></li>
+        <li data-search="lake 5:30 lake 530 레이크"><a href="#collection">LAKE 5:30</a></li>
+        <li data-search="forest veil 포레스트 베일"><a href="#collection">FOREST VEIL</a></li>
+      </ul>
+      <p class="search-empty" role="status" hidden>검색 결과가 없습니다.</p>
+    </dialog>
+
+    <!-- 장바구니 안내 -->
+    <dialog class="utility-dialog" id="cart-dialog" aria-labelledby="cart-title">
+      <div class="utility-dialog__top">
+        <h2 id="cart-title">SHOPPING BAG</h2>
+        <button class="icon-button dialog-close" type="button" aria-label="장바구니 닫기">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19" /></svg>
+        </button>
+      </div>
+      <p class="cart-message">장바구니가 비어 있습니다.</p>
+      <a class="text-link" href="#collection">컬렉션 둘러보기 <span aria-hidden="true">↗</span></a>
+    </dialog>
+
+    <main id="main">
+      <!-- 섹션 1: 히어로 -->
+      <section class="hero" aria-labelledby="hero-title">
+        <img class="hero__image" src="image/01_hero.jpg" alt="잔잔한 물결 위에 놓인 라시엘 SILENT LAKE 향수" width="5504" height="3072" fetchpriority="high">
+        <div class="hero__copy">
+          <h1 id="hero-title"><span>IT BEGAN WITH</span><span>A QUIET MOMENT.</span></h1>
+          <p>모든 것은 하나의 고요한 순간에서 시작되었습니다.</p>
+        </div>
+      </section>
+
+      <!-- 섹션 2: 브랜드 스토리 -->
+      <section class="brand-story" id="brand-story" aria-labelledby="brand-story-title">
+        <div class="brand-story__heading">
+          <h2 class="section-heading" id="brand-story-title">BRAND STORY</h2>
+        </div>
+
+        <div class="brand-story__forest">
+          <div class="brand-story__question">
+            <p class="english-heading" lang="en">What does stillness smell like?</p>
+            <p>고요함에는 어떤 향이 있을까요?</p>
+          </div>
+        </div>
+
+        <div class="brand-story__body">
+          <p class="brand-story__intro">빠르게 흘러가는 일상 속에서,<br>우리는 문득 고요한 순간을 그리워합니다.</p>
+
+          <!-- 브랜드 스토리: STILLNESS -->
+          <div class="story-features">
+            <article class="story-feature story-feature--stillness">
+              <div class="story-feature__image">
+                <img src="image/02%20(2).png" alt="안개 속에서 잔잔하게 일렁이는 푸른 호수의 물결" width="361" height="546" loading="lazy" decoding="async">
+              </div>
+              <div class="story-feature__copy">
+                <h3>STILLNESS</h3>
+                <p class="story-feature__lead">잔잔한 물결 속에서 발견한 고요함.</p>
+                <p class="story-feature__description">빠르게 흘러가는 일상 속에서, 우리는 문득 고요한 순간을 그리워합니다.<br class="desktop-break"> 잔잔하게 일렁이는 호수의 물결, 세상이 깨어나기 전의 서늘한 공기,<br class="desktop-break"> 안개에 잠긴 숲이 남기는 깊은 여운.</p>
+              </div>
+            </article>
+
+            <!-- 브랜드 스토리: FLUIDITY -->
+            <article class="story-feature story-feature--fluidity">
+              <div class="story-feature__image">
+                <img src="image/02%20(1).png" alt="빛을 받아 투명하게 흐르는 유연한 물결" width="390" height="526" loading="lazy" decoding="async">
+              </div>
+              <div class="story-feature__copy">
+                <h3>FLUIDITY</h3>
+                <p class="story-feature__lead">멈추지 않고 이어지는 자연의 유연한 흐름.</p>
+                <p class="story-feature__description">라시엘은 무심코 지나쳤던 자연의 순간들에 귀 기울이며<br class="desktop-break"> 그 안에 담긴 아름다움을 발견했습니다.<br class="desktop-break"> 고요함 속에서도 끊임없이 흐르는 자연의 움직임과 꾸미지 않아도<br class="desktop-break"> 충분히 아름다운 본연의 모습을 하나의 향으로 담아내고자 합니다.</p>
+              </div>
+            </article>
+
+            <!-- 브랜드 스토리: ELEGANCE -->
+            <article class="story-feature story-feature--elegance">
+              <div class="story-feature__image">
+                <img src="image/02%20(3).png" alt="푸른 배경과 하얀 모래 위에 놓인 매끄러운 흰 조약돌" width="650" height="372" loading="lazy" decoding="async">
+              </div>
+              <div class="story-feature__copy">
+                <h3>ELEGANCE</h3>
+                <p class="story-feature__lead">꾸미지 않아도 아름다운 본연의 우아함</p>
+                <p class="story-feature__description">시간이 지나도 사라지지 않는 순간처럼,<br>당신의 일상에도 고요한 여운이 머무르기를.</p>
+              </div>
+            </article>
+          </div>
+
+          <!-- 브랜드 스토리: 마무리 -->
+          <div class="brand-story__closing">
+            <p class="english-heading" lang="en">Nature, Captured in Scent.</p>
+            <p>그 모든 순간을 하나의 향으로 담았습니다.</p>
+            <a class="scroll-arrow" href="#story-transition" aria-label="세 가지 향 이야기로 이동">
+              <svg viewBox="0 0 24 88" aria-hidden="true"><path d="M12 2v80m-7-7 7 7 7-7" /></svg>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 섹션 3: 스토리 전환 -->
+      <section class="story-transition" id="story-transition" aria-labelledby="story-transition-title">
+        <img class="story-transition__image" src="image/03.png" alt="옅은 안개에 잠긴 호수와 고요한 침엽수 숲" width="1186" height="831" loading="lazy" decoding="async">
+        <div class="story-transition__copy">
+          <h2 class="english-heading" id="story-transition-title" lang="en">Three Moments of Stillness.</h2>
+          <p>고요함을 담은 세 가지 향.</p>
+        </div>
+      </section>
+
+      <!-- 섹션 4: 컬렉션 리빌 -->
+      <section class="collection" id="collection" aria-labelledby="collection-title">
+        <div class="collection__heading">
+          <h2 class="section-heading" id="collection-title">COLLECTION REVEAL</h2>
+          <p lang="en">Three Moments of Stillness.</p>
+        </div>
+        <div class="collection__visual">
+          <img src="image/04.jpg" alt="FOREST VEIL, LAKE 5:30, SILENT LAKE — 자연의 고요함을 담은 라시엘의 세 가지 오 드 퍼퓸 컬렉션" width="5504" height="3072" loading="lazy" decoding="async">
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
