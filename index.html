@@ -7,7 +7,11 @@
     <meta name="description" content="자연의 고요한 순간을 향으로 담은 라시엘. LACIEL의 브랜드 스토리와 세 가지 향의 컬렉션을 만나보세요.">
     <meta name="theme-color" content="#152243">
     <title>LACIEL | Nature, Captured in Scent.</title>
-    <link rel="icon" href="image/LACIEL_logo.svg" type="image/svg+xml">
+    <!-- PABI 파비콘 -->
+    <link rel="icon" href="image/favicon.ico" sizes="16x16 32x32 48x48" type="image/x-icon">
+    <link rel="icon" href="image/favicon-32x32.png" sizes="32x32" type="image/png">
+    <link rel="icon" href="image/favicon-16x16.png" sizes="16x16" type="image/png">
+    <link rel="apple-touch-icon" href="image/apple-touch-icon.png" sizes="180x180">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="css/reset.css">
@@ -23,12 +27,7 @@
     <!-- 헤더 -->
     <header class="site-header" id="top">
       <a class="site-header__logo" href="#top" aria-label="LACIEL 메인으로">
-        <svg class="site-header__symbol" viewBox="75 0 258 138" aria-hidden="true" focusable="false">
-          <image href="image/LACIEL_logo.svg" width="408" height="230" />
-        </svg>
-        <svg class="site-header__wordmark" viewBox="0 158 408 72" aria-hidden="true" focusable="false">
-          <image href="image/LACIEL_logo.svg" width="408" height="230" />
-        </svg>
+        <img class="site-header__logo-image" src="image/LACIEL_logo_horizontal.svg" alt="LACIEL" width="628" height="138">
       </a>
 
       <nav class="site-header__nav" aria-label="주 메뉴">
@@ -98,12 +97,55 @@
 
     <main id="main">
       <!-- 섹션 1: 히어로 -->
-      <section class="hero" aria-labelledby="hero-title">
-        <img class="hero__image" src="image/01_hero.jpg" alt="잔잔한 물결 위에 놓인 라시엘 SILENT LAKE 향수" width="5504" height="3072" fetchpriority="high">
-        <div class="hero__copy">
-          <h1 id="hero-title"><span>IT BEGAN WITH</span><span>A QUIET MOMENT.</span></h1>
-          <p>모든 것은 하나의 고요한 순간에서 시작되었습니다.</p>
+      <section class="hero" aria-labelledby="hero-title" aria-roledescription="캐러셀" tabindex="0">
+        <div class="hero__slides">
+          <!-- 메인 배너: 첫 번째 슬라이드 -->
+          <div class="hero__slide is-active" role="group" aria-roledescription="슬라이드" aria-label="1 / 5">
+            <picture class="hero__picture">
+              <source media="(max-width: 600px)" srcset="image/main_moba%20(2).png">
+              <img class="hero__image" src="image/01_hero.jpg" alt="잔잔한 물결 위에 놓인 라시엘 SILENT LAKE 향수" width="5504" height="3072" fetchpriority="high" draggable="false">
+            </picture>
+            <div class="hero__copy">
+              <h1 id="hero-title"><span>IT BEGAN WITH</span><span>A QUIET MOMENT.</span></h1>
+              <p>모든 것은 하나의 고요한 순간에서 시작되었습니다.</p>
+            </div>
+          </div>
+          <!-- 메인 배너: 두 번째 슬라이드 -->
+          <div class="hero__slide" role="group" aria-roledescription="슬라이드" aria-label="2 / 5" aria-hidden="true" inert>
+            <picture class="hero__picture">
+              <source media="(max-width: 600px)" srcset="image/main_moba%20(3).png">
+              <img class="hero__image hero__image--campaign" src="image/main%20(1).jpg" alt="세 가지의 향, 하나로 이어지는 고요함. THREE SCENTS. ONE SENSE OF STILLNESS." width="1920" height="1000" draggable="false">
+            </picture>
+          </div>
+          <!-- 메인 배너: 세 번째 슬라이드 -->
+          <div class="hero__slide" role="group" aria-roledescription="슬라이드" aria-label="3 / 5" aria-hidden="true" inert>
+            <picture class="hero__picture">
+              <source media="(max-width: 600px)" srcset="image/main_moba%20(4).png">
+              <img class="hero__image hero__image--campaign" src="image/main%20(2).jpg" alt="아직 세상이 깨어나지 않은 새벽의 고요함. WHERE THE WORLD HAS YET TO WAKE." width="1920" height="1000" draggable="false">
+            </picture>
+          </div>
+          <!-- 메인 배너: 네 번째 슬라이드 -->
+          <div class="hero__slide" role="group" aria-roledescription="슬라이드" aria-label="4 / 5" aria-hidden="true" inert>
+            <picture class="hero__picture">
+              <source media="(max-width: 600px)" srcset="image/main_moba%20(5).png">
+              <img class="hero__image hero__image--campaign" src="image/main%20(3).jpg" alt="고요함이 깊이 뿌리내린 숲. WHERE SILENCE TAKES ROOT." width="1920" height="1000" draggable="false">
+            </picture>
+          </div>
+          <!-- 메인 배너: 다섯 번째 슬라이드 -->
+          <div class="hero__slide" role="group" aria-roledescription="슬라이드" aria-label="5 / 5" aria-hidden="true" inert>
+            <picture class="hero__picture">
+              <source media="(max-width: 600px)" srcset="image/main_moba%20(1).png">
+              <img class="hero__image hero__image--campaign" src="image/main%20(4).jpg" alt="고요함이 손끝에 머무는 순간. STILLNESS, NOW WITHIN REACH." width="1920" height="1000" draggable="false">
+            </picture>
+          </div>
         </div>
+        <!-- 메인 배너: 이전 및 다음 화살표 -->
+        <button class="hero__arrow hero__arrow--previous" type="button" data-hero-step="-1" aria-label="이전 메인 배너">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 4-8 8 8 8" /></svg>
+        </button>
+        <button class="hero__arrow hero__arrow--next" type="button" data-hero-step="1" aria-label="다음 메인 배너">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4 8 8-8 8" /></svg>
+        </button>
       </section>
 
       <!-- 섹션 2: 브랜드 스토리 -->
@@ -173,7 +215,9 @@
 
       <!-- 섹션 3: 스토리 전환 -->
       <section class="story-transition" id="story-transition" aria-labelledby="story-transition-title">
-        <img class="story-transition__image" src="image/03.png" alt="옅은 안개에 잠긴 호수와 고요한 침엽수 숲" width="1186" height="831" loading="lazy" decoding="async">
+        <video class="story-transition__image" autoplay muted loop playsinline preload="metadata" poster="image/03.png" aria-label="안개에 잠긴 호수와 숲의 고요한 풍경">
+          <source src="image/03.mp4" type="video/mp4">
+        </video>
         <div class="story-transition__copy">
           <h2 class="english-heading" id="story-transition-title" lang="en">Three Moments of Stillness.</h2>
           <p>고요함을 담은 세 가지 향.</p>
@@ -190,6 +234,144 @@
           <img src="image/04.jpg" alt="FOREST VEIL, LAKE 5:30, SILENT LAKE — 자연의 고요함을 담은 라시엘의 세 가지 오 드 퍼퓸 컬렉션" width="5504" height="3072" loading="lazy" decoding="async">
         </div>
       </section>
+      <!-- 섹션 5~7: 향 컬렉션 슬라이드 -->
+      <section class="scent-chapters" id="scent-chapters" aria-label="LACIEL — THE SCENT CHAPTERS" aria-roledescription="캐러셀" tabindex="0">
+        <div class="scent-chapters__viewport">
+          <div class="scent-chapters__track">
+            <!-- 섹션 5: SILENT LAKE -->
+            <article class="scent-slide" role="group" aria-roledescription="슬라이드" aria-label="1 / 3: SILENT LAKE">
+              <div class="scent-slide__copy">
+                <h2 class="scent-slide__eyebrow">LACIEL — THE SCENT CHAPTERS</h2>
+                <div class="scent-slide__details">
+                  <h3>01 SILENT LAKE</h3>
+                  <p class="scent-slide__family">AQUATIC MUSK</p>
+                  <p class="scent-slide__description"><strong>고요한 물결의 기억</strong><br>잔잔하게 일렁이는 수면과 투명하게 스며드는 물의 감각.<br>부드러운 여운으로 마음을 감싸는 향.</p>
+                  <div class="scent-slide__notes"><p>PURE · CALM · TRANSPARENT</p><p>순수함 · 평온함 · 투명함</p></div>
+                </div>
+              </div>
+              <figure class="scent-slide__visual" tabindex="0" aria-label="SILENT LAKE: 마우스를 올리거나 선택하면 물결 속 제품 사진을 볼 수 있습니다">
+                <img class="scent-slide__product" src="image/05%20(2).png" alt="SILENT LAKE 오 드 퍼퓸" width="2752" height="1536" loading="lazy" draggable="false">
+                <img class="scent-slide__hover" src="image/01_hero.jpg" alt="" width="5504" height="3072" loading="lazy" draggable="false">
+              </figure>
+            </article>
+            <!-- 섹션 6: LAKE 5:30 -->
+            <article class="scent-slide scent-slide--reverse" role="group" aria-roledescription="슬라이드" aria-label="2 / 3: LAKE 5:30" inert>
+              <div class="scent-slide__copy">
+                <h2 class="scent-slide__eyebrow">LACIEL — THE SCENT CHAPTERS</h2>
+                <div class="scent-slide__details">
+                  <h3>02 LAKE 5:30</h3>
+                  <p class="scent-slide__family">FRESH GREEN</p>
+                  <p class="scent-slide__description"><strong>세상이 깨어나기 전의 공기</strong><br>새벽 5시 30분, 호수 위로 내려앉은 옅은 물안개와<br>피부에 닿는 서늘한 공기를 담은 향.</p>
+                  <div class="scent-slide__notes"><p>FRESH · AIRY · DELICATE</p><p>청량함 · 가벼움 · 섬세함</p></div>
+                </div>
+              </div>
+              <figure class="scent-slide__visual" tabindex="0" aria-label="LAKE 5:30: 마우스를 올리거나 선택하면 호숫가 제품 사진을 볼 수 있습니다">
+                <img class="scent-slide__product" src="image/06.png" alt="LAKE 5:30 오 드 퍼퓸" width="2752" height="1536" loading="lazy" draggable="false">
+                <img class="scent-slide__hover" src="image/06.jpg" alt="" width="5504" height="3072" loading="lazy" draggable="false">
+              </figure>
+            </article>
+            <!-- 섹션 7: FOREST VEIL -->
+            <article class="scent-slide" role="group" aria-roledescription="슬라이드" aria-label="3 / 3: FOREST VEIL" inert>
+              <div class="scent-slide__copy">
+                <h2 class="scent-slide__eyebrow">LACIEL — THE SCENT CHAPTERS</h2>
+                <div class="scent-slide__details">
+                  <h3>03 FOREST VEIL</h3>
+                  <p class="scent-slide__family">GREEN WOODY</p>
+                  <p class="scent-slide__description"><strong>안개에 잠긴 숲의 여운</strong><br>촉촉한 나무와 안개 사이로 스며드는 빛.<br>깊고 차분한 자연의 정적을 담은 향.</p>
+                  <div class="scent-slide__notes"><p>DEEP · EARTHY · MYSTERIOUS</p><p>깊이감 · 자연스러움 · 신비로움</p></div>
+                </div>
+              </div>
+              <figure class="scent-slide__visual" tabindex="0" aria-label="FOREST VEIL: 마우스를 올리거나 선택하면 숲 속 제품 사진을 볼 수 있습니다">
+                <img class="scent-slide__product" src="image/04.png" alt="FOREST VEIL 오 드 퍼퓸" width="2752" height="1536" loading="lazy" draggable="false">
+                <img class="scent-slide__hover" src="image/301.jpg" alt="" width="5504" height="3072" loading="lazy" draggable="false">
+              </figure>
+            </article>
+          </div>
+        </div>
+        <!-- 향 컬렉션 슬라이드: 이동 컨트롤 -->
+        <div class="scent-chapters__controls">
+          <div class="scent-chapters__pagination" aria-label="향 선택">
+            <button type="button" data-slide-index="0" aria-label="SILENT LAKE 보기" aria-current="true"></button>
+            <button type="button" data-slide-index="1" aria-label="LAKE 5:30 보기"></button>
+            <button type="button" data-slide-index="2" aria-label="FOREST VEIL 보기"></button>
+          </div>
+          <p class="scent-chapters__status" role="status" aria-live="polite">1 / 3 · SILENT LAKE</p>
+        </div>
+      </section>
+      <!-- 섹션 8: EXPERIENCE -->
+      <section class="experience" id="experience" aria-labelledby="experience-title">
+        <div class="experience__heading">
+          <h2 class="section-heading" id="experience-title">EXPERIENCE</h2>
+        </div>
+        <div class="experience__body">
+          <p class="experience__subtitle" lang="en">FIND YOUR STILLNESS.</p>
+          <p class="experience__question">당신이 머물고 싶은 순간은 어디인가요?</p>
+          <svg class="experience__mark" viewBox="0 0 408 230" aria-hidden="true" focusable="false">
+            <image href="image/LACIEL_logo.svg" width="408" height="230" />
+          </svg>
+          <div class="experience__images">
+            <figure class="experience__card" tabindex="0">
+              <div class="experience__image"><img src="image/08%20(3).png" alt="햇빛이 반짝이는 푸른 수면의 고요한 물결" width="377" height="509" loading="lazy" decoding="async"></div>
+              <figcaption lang="en">WATER</figcaption>
+            </figure>
+            <figure class="experience__card experience__card--lower" tabindex="0">
+              <div class="experience__image"><img src="image/08%20(1).png" alt="옅은 새벽빛과 물안개가 내려앉은 호수" width="713" height="458" loading="lazy" decoding="async"></div>
+              <figcaption lang="en">AIR</figcaption>
+            </figure>
+            <figure class="experience__card" tabindex="0">
+              <div class="experience__image"><img src="image/08%20(2).png" alt="푸른 안개에 잠긴 깊은 침엽수 숲" width="665" height="434" loading="lazy" decoding="async"></div>
+              <figcaption lang="en">FOREST</figcaption>
+            </figure>
+          </div>
+          <!-- EXPERIENCE: 나에게 어울리는 향 확인하기 -->
+          <a class="experience__link" href="#">나에게 어울리는 향 확인하기</a>
+        </div>
+      </section>
+      <!-- 섹션 9~10: CAMPAIGN 영상 -->
+      <section class="campaign" id="campaign" aria-labelledby="campaign-title">
+        <div class="campaign__heading">
+          <h2 class="section-heading" id="campaign-title">CAMPAIGN</h2>
+        </div>
+        <div class="campaign__visual">
+          <video class="campaign__video" autoplay muted loop playsinline preload="metadata" poster="image/01_hero.jpg" aria-label="잔잔한 물결 위 SILENT LAKE 향수의 캠페인 영상">
+            <source src="image/10.mp4" type="video/mp4">
+          </video>
+          <div class="campaign__copy">
+            <p class="campaign__slogan" lang="en">FIND YOUR STILLNESS,<br>LET IT STAY.</p>
+            <p class="campaign__message">당신만의 고요함을 발견하고, 그 여운을 간직하세요.</p>
+          </div>
+        </div>
+      </section>
     </main>
+
+    <!-- 섹션 11: 푸터 -->
+    <footer class="site-footer">
+      <nav class="site-footer__social" aria-label="소셜 미디어">
+        <a href="#" aria-label="인스타그램"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle class="social-dot" cx="17.5" cy="6.5" r="1" /></svg></a>
+        <a href="#" aria-label="유튜브"><svg viewBox="0 0 24 24" aria-hidden="true"><rect class="social-fill" x="1" y="4" width="22" height="16" rx="5" /><path class="social-cutout" d="m10 8 6 4-6 4z" /></svg></a>
+        <a href="#" aria-label="틱톡"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3v12a4 4 0 1 1-4-4M14 3c0 4 3 6 6 6" /></svg></a>
+      </nav>
+      <nav class="site-footer__links" aria-label="사이트 안내">
+        <a href="#">공지사항</a>
+        <a href="#">개인정보 이용 처리방침</a>
+        <a href="#">고객센터</a>
+      </nav>
+      <div class="site-footer__information">
+        <!-- 푸터: 연락처 -->
+        <div class="site-footer__contact">
+          <h2>CONTACT</h2>
+          <a href="mailto:nara0062@naver.com">nara0062@naver.com</a>
+          <a href="tel:05119950809">051-1995-0809</a>
+        </div>
+        <!-- 푸터: 회사 안내 -->
+        <div class="site-footer__company">
+          <h2>COMPANY</h2>
+          <address>부산광역시 부산진구 가야대로 157번길<br>중앙 브랜드타운 10층</address>
+        </div>
+      </div>
+      <a class="site-footer__logo" href="#top" aria-label="LACIEL 페이지 맨 위로">
+        <img src="image/LACIEL_logo.svg" alt="LACIEL" width="408" height="230" loading="lazy">
+      </a>
+    </footer>
   </body>
 </html>

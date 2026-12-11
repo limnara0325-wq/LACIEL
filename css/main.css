@@ -6,9 +6,13 @@ html {
 }
 
 body {
+  --header-right: 4.16667vw;
+  --header-tool-width: max(1.45833vw, 1.75rem);
+  --header-icon-size: clamp(1rem, 0.9375vw, 1.375rem);
   background-color: var(--color-background);
 }
 
+html:has(dialog[open]),
 body:has(dialog[open]) {
   overflow: hidden;
 }
@@ -63,8 +67,19 @@ input:focus-visible {
   display: flex;
   align-items: center;
   width: 100%;
-  padding: 1.04167vw 4.16667vw 1.04167vw 2.60417vw;
+  padding: 1.04167vw var(--header-right);
   color: var(--color-white);
+  isolation: isolate;
+}
+
+/* 헤더: 배너 위에서 아래로 자연스럽게 옅어지는 어두운 배경 */
+.site-header::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 -4rem;
+  background: linear-gradient(180deg, rgb(21 34 67 / 80%) 0%, rgb(21 34 67 / 50%) 55%, rgb(21 34 67 / 0%) 100%);
+  pointer-events: none;
+  content: "";
 }
 
 .site-header__logo {
@@ -76,22 +91,12 @@ input:focus-visible {
   height: 3.125vw;
 }
 
-.site-header__symbol,
-.site-header__wordmark {
-  flex: none;
+.site-header__logo-image {
+  width: 100%;
+  height: auto;
+  max-height: 100%;
+  object-fit: contain;
   filter: brightness(0) invert(1);
-}
-
-.site-header__symbol {
-  width: 3.22917vw;
-  height: 2.60417vw;
-  overflow: hidden;
-}
-
-.site-header__wordmark {
-  width: 8.95833vw;
-  height: 1.66667vw;
-  overflow: hidden;
 }
 
 .site-header__nav {
@@ -267,13 +272,45 @@ dialog::backdrop {
   color: var(--color-white);
   background: var(--color-primary);
   overflow: hidden;
+  touch-action: pan-y;
+  user-select: none;
+  cursor: grab;
 }
 
-.hero::after {
+.hero.is-dragging {
+  cursor: grabbing;
+}
+
+/* 메인 배너: 이미지와 문구를 함께 전환하는 페이드 */
+.hero__slides,
+.hero__slide {
+  position: absolute;
+  inset: 0;
+}
+
+.hero__slide {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 1000ms ease-in-out;
+}
+
+.hero__slide.is-active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.hero__slide::after {
   position: absolute;
   inset: 0;
   background: linear-gradient(180deg, rgb(21 34 67 / 26%), transparent 25%, transparent 60%, rgb(0 0 0 / 12%));
   content: "";
+  pointer-events: none;
+}
+
+.hero__picture {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
 .hero__image {
@@ -285,10 +322,52 @@ dialog::backdrop {
   transform-origin: 75% 50%;
 }
 
+.hero__image--campaign {
+  transform: none;
+}
+
+/* 메인 배너: 좌우 이동 화살표 */
+.hero__arrow {
+  position: absolute;
+  z-index: 3;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  color: var(--color-white);
+  background: rgb(21 34 67 / 20%);
+  transform: translateY(-50%);
+}
+
+.hero__arrow--previous {
+  left: clamp(0.5rem, 2vw, 2rem);
+}
+
+.hero__arrow--next {
+  right: clamp(0.5rem, 2vw, 2rem);
+}
+
+.hero__arrow svg {
+  width: 1.75rem;
+  height: 1.75rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.5;
+}
+
+.hero__arrow:hover,
+.hero__arrow:focus-visible {
+  background: rgb(21 34 67 / 65%);
+}
+
 .hero__copy {
   position: absolute;
   z-index: 1;
-  right: 2.5%;
+  right: calc(var(--header-right) + (var(--header-tool-width) - var(--header-icon-size)) / 2 + var(--header-icon-size) / 8);
   bottom: 9.2%;
   text-align: right;
 }
@@ -311,6 +390,63 @@ dialog::backdrop {
   line-height: 1.5;
 }
 
+/* 헤더 및 히어로: 위쪽 요소부터 순서대로 올라오는 등장 효과 */
+.site-header__logo,
+.site-header__nav > a,
+.site-header__tools > button,
+.hero__copy h1 > span,
+.hero__copy > p {
+  animation: hero-text-enter 650ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+.site-header__nav > a:nth-child(1) {
+  animation-delay: 60ms;
+}
+
+.site-header__nav > a:nth-child(2) {
+  animation-delay: 120ms;
+}
+
+.site-header__nav > a:nth-child(3) {
+  animation-delay: 180ms;
+}
+
+.site-header__tools > button:nth-child(1) {
+  animation-delay: 240ms;
+}
+
+.site-header__tools > button:nth-child(2) {
+  animation-delay: 280ms;
+}
+
+.site-header__tools > button:nth-child(3) {
+  animation-delay: 320ms;
+}
+
+.hero__copy h1 > span:nth-child(1) {
+  animation-delay: 400ms;
+}
+
+.hero__copy h1 > span:nth-child(2) {
+  animation-delay: 500ms;
+}
+
+.hero__copy > p {
+  animation-delay: 600ms;
+}
+
+@keyframes hero-text-enter {
+  from {
+    opacity: 0;
+    transform: translateY(1.5rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 /* 섹션 2: 브랜드 스토리 */
 .brand-story__heading {
   padding-top: 18.22917vw;
@@ -325,16 +461,26 @@ dialog::backdrop {
 .brand-story__forest {
   position: relative;
   height: 34.375vw;
-  background-image: linear-gradient(180deg, transparent 20%, var(--color-background) 100%), url("../image/02%20(4).png");
-  background-repeat: no-repeat;
-  background-position: center, center 45%;
-  background-size: cover;
+  background-color: var(--color-background);
+  --forest-position: center 45%;
   text-align: center;
 }
 
 .brand-story__question {
+  position: relative;
+  z-index: 1;
   padding-top: 11.97917vw;
   color: var(--color-white);
+}
+
+/* 브랜드 스토리: 숲 이미지를 완만하게 투명하게 만드는 페이드 */
+.brand-story__forest::before {
+  position: absolute;
+  inset: 0;
+  background: url("../image/02%20(4).png") var(--forest-position) / cover no-repeat;
+  mask-image: linear-gradient(180deg, #000 5%, rgb(0 0 0 / 97%) 18%, rgb(0 0 0 / 87%) 30%, rgb(0 0 0 / 68%) 43%, rgb(0 0 0 / 44%) 56%, rgb(0 0 0 / 23%) 69%, rgb(0 0 0 / 8%) 82%, rgb(0 0 0 / 1%) 94%, transparent 100%);
+  pointer-events: none;
+  content: "";
 }
 
 .brand-story__question > p + p {
@@ -369,10 +515,51 @@ dialog::backdrop {
 
 .story-feature__image {
   flex: none;
-  width: 42.70833vw;
+  width: 40.57292vw;
   aspect-ratio: 820 / 850;
   border-radius: 50% / 46%;
   overflow: hidden;
+  animation: story-blob 3.8s ease-in-out infinite, story-drift 6s ease-in-out infinite;
+}
+
+/* 브랜드 스토리: 유기적으로 변하는 이미지 테두리 */
+@keyframes story-blob {
+  0%,
+  100% {
+    border-radius: 69% 31% 70% 30% / 30% 70% 30% 70%;
+  }
+
+  30% {
+    border-radius: 42% 58% 15% 85% / 65% 83% 17% 35%;
+  }
+
+  50% {
+    border-radius: 42% 58% 48% 52% / 77% 29% 71% 23%;
+  }
+
+  75% {
+    border-radius: 58% 42% 65% 35% / 38% 55% 45% 62%;
+  }
+}
+
+/* 브랜드 스토리: 이미지의 회전과 부유 움직임 */
+@keyframes story-drift {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(-3deg) scale(0.98);
+  }
+
+  25% {
+    transform: translate(1%, -2%) rotate(4deg) scale(1.025);
+  }
+
+  50% {
+    transform: translate(-1%, 1.5%) rotate(-4deg) scale(1.015);
+  }
+
+  75% {
+    transform: translate(1%, -1%) rotate(3deg) scale(0.99);
+  }
 }
 
 .story-feature__image img {
@@ -407,12 +594,20 @@ dialog::backdrop {
 
 /* 브랜드 스토리: STILLNESS */
 .story-feature--stillness .story-feature__image img {
-  object-position: center 57%;
+  object-fit: fill;
 }
 
 /* 브랜드 스토리: FLUIDITY */
+.story-feature--fluidity .story-feature__image {
+  animation-delay: -1.7s;
+}
+
 .story-feature--fluidity {
   flex-direction: row-reverse;
+}
+
+.story-feature--fluidity .story-feature__image img {
+  object-fit: fill;
 }
 
 .story-feature--fluidity .story-feature__copy {
@@ -423,6 +618,7 @@ dialog::backdrop {
 /* 브랜드 스토리: ELEGANCE */
 .story-feature--elegance .story-feature__image {
   margin-left: 2.08333vw;
+  animation-delay: -3.3s;
 }
 
 .story-feature--elegance .story-feature__image img {
@@ -508,20 +704,33 @@ dialog::backdrop {
 }
 
 /* 섹션 4: 컬렉션 리빌 */
+.collection {
+  --collection-top-space: 18.22917vw;
+  display: flex;
+  flex-direction: column;
+  height: 100svh;
+  margin-top: var(--collection-top-space);
+}
+
 .collection__heading {
-  padding-top: 15.41667vw;
-  padding-bottom: 1.77083vw;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 20svh;
+  padding: 2vh 1.5rem 3.5vh;
   text-align: center;
 }
 
 .collection__heading > p {
-  margin-top: 1.97917vw;
+  margin-top: 0;
   font-size: clamp(1.125rem, 1.25vw, 1.875rem);
   letter-spacing: 0.02em;
 }
 
 .collection__visual {
-  height: 45.625vw;
+  flex: 1;
+  min-height: 0;
   overflow: hidden;
 }
 
@@ -529,30 +738,218 @@ dialog::backdrop {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 47%;
-  transform: scale(1.1);
+  object-position: center 35%;
+}
+
+/* 섹션 5~7: 향 컬렉션 슬라이드 */
+.scent-chapters {
+  position: relative;
+  height: 100svh;
+  margin-top: 0;
+  padding-top: 0;
+}
+
+.scent-chapters__viewport {
+  height: 100%;
+  overflow: hidden;
+  touch-action: pan-y;
+}
+
+.scent-chapters__track {
+  display: flex;
+  height: 100%;
+  transition: transform 700ms cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.scent-slide {
+  display: flex;
+  flex: 0 0 100%;
+  min-width: 0;
+  min-height: 0;
+}
+
+/* 향 컬렉션 슬라이드: 내용 전체가 아래에서 올라오는 효과 */
+.scent-chapters.is-in-view .scent-slide.is-active > .scent-slide__copy,
+.scent-chapters.is-in-view .scent-slide.is-active > .scent-slide__visual {
+  animation: scent-content-enter 900ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+@keyframes scent-content-enter {
+  from {
+    opacity: 0;
+    transform: translateY(1.5rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.scent-slide__copy {
+  display: flex;
+  flex-direction: column;
+  width: 50%;
+  padding: 5vh 4.79167vw 5rem;
+}
+
+.scent-slide__eyebrow {
+  margin-left: -1.875vw;
+  font-size: clamp(1rem, 1.25vw, 1.875rem);
+  white-space: nowrap;
+}
+
+.scent-slide__details {
+  margin-block: auto;
+  padding-top: 1.5rem;
+  text-align: right;
+}
+
+.scent-slide__details h3 {
+  font-size: clamp(1.75rem, 1.875vw, 2.75rem);
+  font-weight: 500;
+}
+
+.scent-slide__family {
+  margin-top: 0.625vw;
+  font-size: clamp(1rem, 1.25vw, 1.875rem);
+}
+
+.scent-slide__description {
+  margin-top: min(2.70833vw, 4vh);
+  font-size: clamp(0.9375rem, 1.25vw, 1.875rem);
+  line-height: 1.6;
+  word-break: keep-all;
+}
+
+.scent-slide__description strong {
+  font-weight: 600;
+}
+
+.scent-slide__notes {
+  margin-top: min(1.875vw, 3vh);
+  padding-top: min(3.125vw, 5vh);
+  border-top: 1px solid var(--color-primary);
+  font-size: clamp(1rem, 1.25vw, 1.875rem);
+}
+
+.scent-slide__notes p + p {
+  margin-top: 0.3125vw;
+  font-size: clamp(0.875rem, 0.9375vw, 1.375rem);
+}
+
+.scent-slide__visual {
+  position: relative;
+  width: 50%;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.scent-slide__visual img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 600ms ease, transform 900ms ease;
+}
+
+.scent-slide__hover {
+  opacity: 0;
+  transform: scale(1.04);
+}
+
+.scent-slide__visual:focus .scent-slide__hover,
+.scent-slide__visual.is-hovered .scent-slide__hover {
+  opacity: 1;
+  transform: scale(1);
+}
+
+@media (hover: hover) {
+  .scent-slide__visual:hover .scent-slide__hover {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.scent-slide--reverse {
+  flex-direction: row-reverse;
+}
+
+.scent-slide--reverse .scent-slide__eyebrow {
+  margin-left: 0;
+  margin-right: -1.875vw;
+  text-align: right;
+}
+
+.scent-slide--reverse .scent-slide__details {
+  text-align: left;
+}
+
+/* 향 컬렉션 슬라이드: 이동 컨트롤 */
+.scent-chapters__controls {
+  position: absolute;
+  z-index: 2;
+  bottom: 1.5rem;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.25rem 0.5rem;
+  border-radius: 2rem;
+  background: var(--color-background);
+  transform: translateX(-50%);
+}
+
+.scent-chapters__pagination {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.scent-chapters__pagination button {
+  display: grid;
+  place-items: center;
+  min-width: 2.25rem;
+  min-height: 2.75rem;
+}
+
+.scent-chapters__pagination button::after {
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: 50%;
+  background: var(--color-primary);
+  opacity: 0.3;
+  content: "";
+}
+
+.scent-chapters__pagination [aria-current="true"]::after {
+  opacity: 1;
+}
+
+.scent-chapters__status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
 }
 
 /* 태블릿: 1024px 이하 */
 @media (max-width: 1024px) {
+  body {
+    --header-right: 2rem;
+    --header-tool-width: 2rem;
+    --header-icon-size: 1.125rem;
+  }
+
   .site-header {
-    padding: 1.25rem 2rem;
+    padding: 1.25rem var(--header-right);
   }
 
   .site-header__logo {
     gap: 0.75rem;
     width: 12rem;
     height: 2.75rem;
-  }
-
-  .site-header__symbol {
-    width: 3rem;
-    height: 2.5rem;
-  }
-
-  .site-header__wordmark {
-    width: 8rem;
-    height: 1.5rem;
   }
 
   .site-header__nav {
@@ -581,7 +978,6 @@ dialog::backdrop {
   }
 
   .hero__copy {
-    right: 2rem;
     bottom: 3rem;
   }
 
@@ -622,7 +1018,7 @@ dialog::backdrop {
   }
 
   .story-feature__image {
-    width: 44%;
+    width: 41.8%;
   }
 
   .story-feature__copy,
@@ -673,38 +1069,33 @@ dialog::backdrop {
     margin-top: 0.75rem;
   }
 
-  .collection__heading {
-    padding: 8rem 1.5rem 2.5rem;
+  .collection {
+    --collection-top-space: 9rem;
   }
 
   .collection__heading > p {
-    margin-top: 1.5rem;
+    margin-top: 0;
   }
 
   .collection__visual {
-    height: 52vw;
+    height: auto;
   }
 }
 
 /* 모바일: 600px 이하 */
 @media (max-width: 600px) {
+  body {
+    --header-right: 1rem;
+    --header-tool-width: 2.25rem;
+  }
+
   .site-header {
-    padding: 0.875rem 1rem;
+    padding: 0.875rem var(--header-right);
   }
 
   .site-header__logo {
     gap: 0.5rem;
     width: 9rem;
-  }
-
-  .site-header__symbol {
-    width: 2.375rem;
-    height: 2.25rem;
-  }
-
-  .site-header__wordmark {
-    width: 6rem;
-    height: 1.25rem;
   }
 
   .site-header__nav {
@@ -737,24 +1128,29 @@ dialog::backdrop {
   }
 
   .hero {
-    height: 48rem;
-    height: 100svh;
-    min-height: 38rem;
-    max-height: 56rem;
+    height: auto;
+    aspect-ratio: 9 / 16;
+    min-height: 0;
+    max-height: none;
   }
 
-  .hero::after {
+  .hero__slide::after {
     background: linear-gradient(180deg, rgb(21 34 67 / 25%), transparent 30%, rgb(21 34 67 / 16%) 60%, rgb(21 34 67 / 64%));
   }
 
   .hero__image {
-    object-position: 44% center;
-    transform: scale(1.03);
+    object-position: center;
+    transform: none;
     transform-origin: center;
   }
 
+  .hero__image--campaign {
+    transform: none;
+    object-position: center;
+  }
+
   .hero__copy {
-    right: 1.5rem;
+    display: none;
     bottom: 3rem;
     left: 1.5rem;
   }
@@ -789,7 +1185,7 @@ dialog::backdrop {
 
   .brand-story__forest {
     height: 22rem;
-    background-position: center, center 40%;
+    --forest-position: center 40%;
   }
 
   .brand-story__question {
@@ -830,8 +1226,8 @@ dialog::backdrop {
   }
 
   .story-feature__image {
-    width: 88%;
-    max-width: 24rem;
+    width: 83.6%;
+    max-width: 22.8rem;
   }
 
   .story-feature__copy,
@@ -889,9 +1285,15 @@ dialog::backdrop {
     font-size: 0.9375rem;
   }
 
+  .collection {
+    --collection-top-space: 7rem;
+    height: auto;
+  }
+
   .collection__heading {
-    padding-top: 6rem;
-    padding-bottom: 2rem;
+    height: auto;
+    padding-top: 2vh;
+    padding-bottom: 3.5vh;
   }
 
   .collection__heading .section-heading {
@@ -899,22 +1301,568 @@ dialog::backdrop {
   }
 
   .collection__heading > p {
-    margin-top: 1.25rem;
+    margin-top: 1.5vh;
     font-size: 1.0625rem;
   }
 
   .collection__visual {
-    height: 82vw;
-    min-height: 17rem;
+    flex: none;
+    height: auto;
+    min-height: 0;
   }
 
   .collection__visual img {
+    height: auto;
     transform: none;
   }
 }
 
+/* 향 컬렉션 슬라이드: 태블릿 1024px 이하 */
+@media (max-width: 1024px) {
+  .scent-chapters {
+    padding-top: 0;
+  }
+
+  .scent-slide__copy {
+    padding: 2rem 2rem 5rem;
+  }
+
+  .scent-slide__eyebrow {
+    margin-left: 0;
+    font-size: 0.9375rem;
+    white-space: normal;
+  }
+
+  .scent-slide--reverse .scent-slide__eyebrow {
+    margin-right: 0;
+  }
+
+  .scent-slide__details {
+    margin-block: auto;
+  }
+
+  .scent-slide__description br:not(:first-of-type) {
+    display: none;
+  }
+
+  .scent-slide__notes {
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+  }
+}
+
+/* 향 컬렉션 슬라이드: 모바일 600px 이하 */
+@media (max-width: 600px) {
+  .scent-chapters {
+    height: auto;
+  }
+
+  .scent-chapters__viewport,
+  .scent-chapters__track {
+    height: auto;
+  }
+
+  .scent-slide,
+  .scent-slide--reverse {
+    flex-direction: column;
+  }
+
+  .scent-slide__copy {
+    width: 100%;
+    padding: 1.5rem;
+  }
+
+  .scent-slide__eyebrow,
+  .scent-slide--reverse .scent-slide__eyebrow {
+    text-align: left;
+  }
+
+  .scent-slide__details,
+  .scent-slide--reverse .scent-slide__details {
+    margin-top: 2.5rem;
+    text-align: left;
+  }
+
+  .scent-slide__family {
+    margin-top: 0.5rem;
+  }
+
+  .scent-slide__description {
+    margin-top: 1.5rem;
+    min-height: 7.5rem;
+  }
+
+  .scent-slide__visual {
+    width: 100%;
+    min-height: 100vw;
+    margin-top: auto;
+  }
+
+  .scent-chapters__controls {
+    position: relative;
+    bottom: auto;
+    left: auto;
+    width: max-content;
+    margin: 1rem auto;
+    transform: none;
+  }
+}
+
+/* 섹션 8: EXPERIENCE */
+.experience__heading {
+  padding: 15.41667vw var(--header-right) 2.60417vw;
+}
+
+.experience__heading .section-heading {
+  font-weight: 500;
+}
+
+.experience__body {
+  position: relative;
+  padding: 3.125vw 0 4.16667vw;
+  background: var(--color-experience);
+  text-align: center;
+  isolation: isolate;
+}
+
+.experience__subtitle,
+.experience__question {
+  position: relative;
+  z-index: 1;
+  font-size: clamp(1rem, 1.25vw, 1.875rem);
+}
+
+.experience__subtitle {
+  font-weight: 500;
+}
+
+.experience__question {
+  margin-top: 1.25vw;
+  padding-inline: 1.5rem;
+  word-break: keep-all;
+}
+
+.experience__mark {
+  position: absolute;
+  z-index: -1;
+  top: 23%;
+  left: 20%;
+  width: 60vw;
+  height: 33.82353vw;
+  overflow: hidden;
+  opacity: 0.07;
+  pointer-events: none;
+}
+
+.experience__images {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: 5.20833vw;
+  width: 73.125%;
+  margin: 1.25vw auto 0;
+}
+
+.experience__card {
+  transition: transform 450ms ease;
+}
+
+.experience__image {
+  aspect-ratio: 1;
+  border-radius: 1.04167vw;
+  overflow: hidden;
+}
+
+.experience__card figcaption {
+  margin-top: 1.875vw;
+  font-size: clamp(1rem, 1.25vw, 1.875rem);
+}
+
+.experience__card--lower {
+  margin-top: 3.95833vw;
+}
+
+.experience__card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 650ms ease;
+}
+
+/* EXPERIENCE: 이미지 상승 및 확대 호버 */
+.experience__card:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 6px;
+  transform: translateY(-0.75rem);
+}
+
+.experience__card:focus-visible img {
+  transform: scale(1.08);
+}
+
+@media (hover: hover) {
+  .experience__card:hover {
+    transform: translateY(-0.75rem);
+  }
+
+  .experience__card:hover img {
+    transform: scale(1.08);
+  }
+}
+
+/* EXPERIENCE: 나에게 어울리는 향 확인하기 */
+.experience__link {
+  display: inline-flex;
+  max-width: 100%;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  margin-top: 3.125vw;
+  padding: 0.625rem 2rem;
+  border: 1px solid var(--color-primary);
+  font-size: 1rem;
+  transition: background-color 250ms ease, color 250ms ease;
+}
+
+.experience__link:hover,
+.experience__link:focus-visible {
+  color: var(--color-white);
+  background-color: var(--color-primary);
+}
+
+/* EXPERIENCE: 태블릿 1024px 이하 */
+@media (max-width: 1024px) {
+  .experience__heading {
+    padding: 9rem var(--header-right) 3rem;
+  }
+
+  .experience__body {
+    padding: 3rem 2rem 4rem;
+  }
+
+  .experience__question {
+    margin-top: 1.25rem;
+  }
+
+  .experience__images {
+    gap: 1.75rem;
+    width: 100%;
+    margin-top: 2rem;
+  }
+
+  .experience__image {
+    border-radius: 1rem;
+  }
+
+  .experience__card figcaption {
+    margin-top: 1.5rem;
+  }
+
+  .experience__link {
+    margin-top: 3rem;
+  }
+}
+
+/* EXPERIENCE: 모바일 600px 이하 */
+@media (max-width: 600px) {
+  .experience__heading {
+    padding: 7rem var(--header-right) 2.5rem;
+  }
+
+  .experience__body {
+    padding: 2.5rem 1.5rem 3rem;
+  }
+
+  .experience__question {
+    padding-inline: 0;
+    font-size: 0.9375rem;
+  }
+
+  .experience__images {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+    max-width: 22rem;
+  }
+
+  .experience__card--lower {
+    margin-top: 0;
+  }
+
+  .experience__mark {
+    top: 15%;
+    left: 10%;
+    width: 80%;
+    height: 12rem;
+  }
+}
+
+/* 섹션 9~10: CAMPAIGN 영상 */
+.campaign__heading {
+  padding: 15.41667vw var(--header-right) 2.60417vw;
+  text-align: right;
+}
+
+.campaign__visual {
+  position: relative;
+  height: 46.19792vw;
+  min-height: 25rem;
+  color: var(--color-white);
+  background: var(--color-primary);
+  overflow: hidden;
+}
+
+.campaign__visual::after {
+  position: absolute;
+  inset: 0;
+  background: rgb(21 34 67 / 15%);
+  pointer-events: none;
+  content: "";
+}
+
+.campaign__video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.campaign__copy {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: 0 3.125vw 0 5.83333vw;
+  pointer-events: none;
+}
+
+.campaign__slogan {
+  flex: none;
+  font-size: clamp(1.25rem, 1.45833vw, 2.125rem);
+  font-weight: 500;
+  line-height: 1.85;
+  text-align: center;
+}
+
+.campaign__message {
+  max-width: 30%;
+  font-size: clamp(1rem, 1.25vw, 1.875rem);
+  word-break: keep-all;
+}
+
+/* 섹션 11: 푸터 */
+.site-footer {
+  padding: 0.625rem var(--header-right) 2.5rem;
+  color: var(--color-white);
+  background: var(--color-primary);
+  font-size: 0.75rem;
+  text-align: center;
+}
+
+.site-footer__social {
+  display: flex;
+  justify-content: center;
+  gap: 0.125rem;
+}
+
+.site-footer__social a {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.75rem;
+}
+
+.site-footer__social svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+}
+
+.site-footer__social .social-dot,
+.site-footer__social .social-fill {
+  fill: currentColor;
+  stroke: none;
+}
+
+.site-footer__social .social-cutout {
+  fill: var(--color-primary);
+  stroke: none;
+}
+
+.site-footer__links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.site-footer__links a + a {
+  padding-left: 0.75rem;
+  border-left: 1px solid rgb(255 255 255 / 50%);
+}
+
+.site-footer__information {
+  display: flex;
+  justify-content: center;
+  gap: 6.25vw;
+  margin-top: 3rem;
+}
+
+.site-footer__contact {
+  display: grid;
+  gap: 0.625rem;
+}
+
+.site-footer__company address {
+  margin-top: 0.625rem;
+  font-style: normal;
+  line-height: 2.5;
+}
+
+.site-footer__logo {
+  display: block;
+  width: clamp(12rem, 15.9375vw, 21rem);
+  margin: 4vw auto 0;
+}
+
+.site-footer__logo img {
+  width: 100%;
+  height: auto;
+  filter: brightness(0) invert(1);
+}
+
+.site-footer a {
+  transition: opacity 180ms ease;
+}
+
+.site-footer a:hover {
+  opacity: 0.65;
+}
+
+/* CAMPAIGN 및 푸터: 태블릿 1024px 이하 */
+@media (max-width: 1024px) {
+  .campaign__heading {
+    padding-top: 9rem;
+    padding-bottom: 3rem;
+  }
+
+  .campaign__copy {
+    padding-inline: 2rem;
+  }
+
+  .campaign__message {
+    max-width: 36%;
+  }
+
+  .site-footer__logo {
+    margin-top: 3rem;
+  }
+}
+
+/* CAMPAIGN 및 푸터: 모바일 600px 이하 */
+@media (max-width: 600px) {
+  .campaign__heading {
+    padding-top: 7rem;
+    padding-bottom: 2.5rem;
+  }
+
+  .campaign__visual {
+    height: 38rem;
+    min-height: 0;
+    max-height: 85svh;
+  }
+
+  .campaign__video {
+    object-position: 45% center;
+  }
+
+  .campaign__visual::after {
+    background: linear-gradient(180deg, rgb(21 34 67 / 25%), transparent 40%, rgb(21 34 67 / 65%));
+  }
+
+  .campaign__copy {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding: 2.5rem 1.5rem 5.5rem;
+  }
+
+  .campaign__slogan {
+    text-align: left;
+  }
+
+  .campaign__message {
+    max-width: 100%;
+    font-size: 0.9375rem;
+  }
+
+  .site-footer {
+    padding-top: 1rem;
+  }
+
+  .site-footer__links {
+    gap: 0.5rem;
+    font-size: 0.6875rem;
+  }
+
+  .site-footer__links a + a {
+    padding-left: 0.5rem;
+  }
+
+  .site-footer__information {
+    flex-direction: column;
+    gap: 2rem;
+    margin-top: 2.5rem;
+  }
+}
+
+/* 공통 스크롤 등장: 기존 이미지 변형 및 호버와 독립된 상승 효과 */
+.story-reveal {
+  opacity: 0;
+  translate: 0 1.5rem;
+  transition: opacity 650ms ease, translate 650ms cubic-bezier(0.22, 1, 0.36, 1), transform 450ms ease, background-color 250ms ease, color 250ms ease;
+  transition-delay: var(--story-reveal-delay, 0ms);
+}
+
+.story-reveal.is-visible {
+  opacity: 1;
+  translate: 0 0;
+}
+
 /* 모션 접근성 */
 @media (prefers-reduced-motion: reduce) {
+  .story-reveal {
+    opacity: 1;
+    translate: none;
+    transition: none;
+  }
+
+  .site-header__logo,
+  .site-header__nav > a,
+  .site-header__tools > button,
+  .hero__copy h1 > span,
+  .hero__copy > p,
+  .scent-chapters.is-in-view .scent-slide.is-active > .scent-slide__copy,
+  .scent-chapters.is-in-view .scent-slide.is-active > .scent-slide__visual,
+  .story-feature__image {
+    animation: none;
+  }
+
+  .scent-chapters__track,
+  .hero__slide,
+  .scent-slide__visual img,
+  .experience__link,
+  .site-footer a,
+  .experience__card,
+  .experience__card img {
+    transition: none;
+  }
+
   html {
     scroll-behavior: auto;
   }
